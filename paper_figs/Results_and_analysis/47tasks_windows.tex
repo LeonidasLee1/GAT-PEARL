@@ -1,0 +1,44 @@
+\begin{table}[htbp]
+  \centering
+  \caption{Performance comparison across 47 test tasks (Reward, $\times 10^3$ CNY).}
+  \label{tab:performance_comparison}
+  \begin{threeparttable}
+    \begin{tabular}{l cc cc}
+      \toprule
+      \multirow{2}{*}{Algorithm} & \multicolumn{2}{c}{Early (epoch 0--30)} & \multicolumn{2}{c}{Late (epoch 970--1000)} \\
+      \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+       & Mean $\pm$ Std & 95\% CI & Mean $\pm$ Std & 95\% CI \\
+      \midrule
+      GAT-PEARL (Ours) & $\mathbf{44.78 \pm 2.69}$ & $[44.01,\,45.55]$ & $\mathbf{46.60 \pm 2.20}$ & $[45.98,\,47.23]$ \\
+      Single-task hierarchical SAC Few-Shot Learning & $23.02 \pm 5.89$ & $[21.34,\,24.71]$ & $41.06 \pm 2.62$ & $[40.31,\,41.81]$ \\
+      Multi-task hierarchical SAC Few-Shot Learning & $22.03 \pm 5.90$ & $[20.34,\,23.72]$ & $35.87 \pm 4.88$ & $[34.47,\,37.26]$ \\
+      Hierarchical SAC & $14.24 \pm 5.35$ & $[12.71,\,15.77]$ & $38.27 \pm 2.44$ & $[37.57,\,38.97]$ \\
+      Centralized SAC & $8.86 \pm 4.23$ & $[7.65,\,10.07]$ & $25.47 \pm 3.12$ & $[24.57,\,26.36]$ \\
+      LIO-BC & $21.64 \pm 3.66$ & $[20.59,\,22.68]$ & $32.10 \pm 1.28$ & $[31.73,\,32.47]$ \\
+      Rule-based Greedy & $12.16 \pm 7.93$ & $[9.90,\,14.43]$ & $12.16 \pm 7.93$ & $[9.90,\,14.43]$ \\
+      \bottomrule
+    \end{tabular}
+  \end{threeparttable}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Wilcoxon signed-rank test: GAT-PEARL vs.\ baselines (paired across tasks).}
+  \label{tab:wilcoxon}
+  \begin{threeparttable}
+    \begin{tabular}{l cc cc cc}
+      \toprule
+      \multirow{2}{*}{Comparison} & \multicolumn{3}{c}{Early (epoch 0--30)} & \multicolumn{3}{c}{Late (epoch 970--1000)} \\
+      \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+       & $\Delta$ & Cohen's $d$ & $p$ & $\Delta$ & Cohen's $d$ & $p$ \\
+      \midrule
+      vs Single-task hierarchical SAC Few-Shot Learning & $+21.76$ & $+4.51$ & $<$0.001 & $+5.54$ & $+2.01$ & $<$0.001 \\
+      vs Multi-task hierarchical SAC Few-Shot Learning & $+22.75$ & $+5.65$ & $<$0.001 & $+10.74$ & $+2.68$ & $<$0.001 \\
+      vs Hierarchical SAC & $+30.54$ & $+9.42$ & $<$0.001 & $+8.33$ & $+4.27$ & $<$0.001 \\
+      vs Centralized SAC & $+35.92$ & $+14.19$ & $<$0.001 & $+21.14$ & $+9.96$ & $<$0.001 \\
+      vs LIO-BC & $+23.14$ & $+11.19$ & $<$0.001 & $+14.50$ & $+7.70$ & $<$0.001 \\
+      vs Rule-based Greedy & $+32.62$ & $+5.61$ & $<$0.001 & $+34.44$ & $+5.41$ & $<$0.001 \\
+      \bottomrule
+    \end{tabular}
+  \end{threeparttable}
+\end{table}

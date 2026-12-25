@@ -1,0 +1,9 @@
+series,last_x1e3
+GAT-PEARL (Ours),46.64712872340426
+Single task hierarchical SAC Few-Shot Learning,40.97625992907801
+Multi task hierarchical SAC Few-Shot Learning,35.913059574468086
+LIO-BC,31.998172695035464
+Hierarchical SAC,41.23603173758865
+Centralized SAC,30.342970035461
+Rule-based Greedy,12.162521276595744
+greedy_std_x1e3,7.930529722121374

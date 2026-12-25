@@ -1,0 +1,7 @@
+/Chengdu_data/
+!/results/
+/reruns/
+/.venv/
+/.vscode/
+__pycache__/
+*.pyc

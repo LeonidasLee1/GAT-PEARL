@@ -1,0 +1,44 @@
+{
+  "match_q": 30,
+  "charge_q": 15.0,
+  "reloc": 0.0,
+  "central": {
+    "delta": 0.0,
+    "q": 1.0,
+    "p": 0.0
+  },
+  "task_id": 389,
+  "seed": 0,
+  "windows": [
+    {
+      "R": 6315.5,
+      "served": 5063,
+      "abandoned": 2119,
+      "n_orders": 7182,
+      "fulfillment": 0.7049568365357839,
+      "stranded_cars": 0,
+      "order": 77292.0,
+      "relocation": 0.0,
+      "charge": 30270.5,
+      "wait": 8921.0,
+      "abandon": 31785.0,
+      "charge_count": 2952,
+      "forced_charge_count": 0,
+      "voluntary_charge_count": 2952,
+      "order_count": 5063,
+      "abandon_count": 2119,
+      "soc_delivered": 12312.644444444393,
+      "charge_minutes": 58846.0,
+      "reloc_executed": 0,
+      "soc_mean": 26.546611111111112,
+      "soc_median": 27.0,
+      "n_soc_lt5": 0,
+      "n_soc_lt10": 0,
+      "n_charged": 400,
+      "n_charge_events": 2952,
+      "window": 0,
+      "orders_file": 0,
+      "init_soc_mean": 20.3425
+    }
+  ]
+}

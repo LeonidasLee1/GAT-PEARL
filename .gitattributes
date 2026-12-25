@@ -1,0 +1,2 @@
+# The order generator checks exact CSV bytes, including the original line endings.
+*.csv -text
