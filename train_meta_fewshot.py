@@ -41,8 +41,8 @@ def build_parser():
     p = argparse.ArgumentParser(
         description="加载 meta ckpt，在单个 test task 上 few-shot 微调（encoder 冻结）"
     )
-    p.add_argument("--init-from", required=True, help="meta run 目录（含 model_params/）")
-    p.add_argument("--init-tag", required=True, help="要加载的 ckpt 标签")
+    p.add_argument("--init-from", default="reruns/meta/seed0", help="meta run 目录（含 model_params/）")
+    p.add_argument("--init-tag", default="best", help="要加载的 ckpt 标签")
     p.add_argument("--task-id", type=int, default=None, help="微调任务 id，与 --layout-json 二选一")
     p.add_argument("--layout-json", type=str, default=None, help="自定义布局 JSON，与 --task-id 二选一")
     p.add_argument("--epochs", type=int, default=None, help="微调轮数")
