@@ -5,8 +5,9 @@ repository. Use a clean Linux environment (Python 3.10).
 No historical passenger records, remote services or pretrained weights are
 needed to plot the bundled statistics and figures.
 
-`Chengdu_data/` is confidential and is **not** in this repository. Training
-and evaluation need a local copy. Plotting `results/` does not.
+`Chengdu_data/` includes the 11-area travel tables and the 462-layout split.
+Order files and the fleet CSV are not included. Plotting `results/` needs
+neither.
 
 This package covers the **principal 47-task comparison** in Section 5.2
 (Results and Analysis): the overall learning curves, the nine-task figure,
@@ -51,8 +52,9 @@ Layout IDs are **not** order file IDs. In the primary experiment the 462
 five-station layouts are partitioned into 369 training, 46 validation (`eval`)
 and 47 test tasks. A shift spans 14:00–22:00, in 32 periods of
 15 one-minute intervals. Reward parameters are in `Parameters.py`.
-`Simulator.py` implements the dispatch and cost accounting. Simulation inputs
-are not shipped; see [Simulation inputs](#3-simulation-inputs).
+`Simulator.py` implements the dispatch and cost accounting. Network tables
+are in `Chengdu_data/`; order and fleet files are not shipped. See
+[Simulation inputs](#3-simulation-inputs).
 
 For the primary comparison, the script uses available evaluation entries in
 the inclusive windows 0–30 and 970–1000, averages within each seed and then
@@ -64,17 +66,15 @@ signed-rank tests.
 
 ## 3. Simulation inputs
 
-This release ships **code**. `Chengdu_data/` is not included.
-
-### Network and layout inputs
-
-A local `Chengdu_data/` is required to train or evaluate. It contains
-`Selected_Areas.csv` (H3 resolution 7 to local area ID), five complete
-directed travel matrices in long format (`TravelDistance` in hops,
-`TravelTime` in minutes, `TravelSocCost` in battery units, `TravelCost` and
-`TravelFare` in yuan), the five-station layouts, order files, the empirical
-OD-minute distribution, and the fleet CSV. Use the network's own zero-based
-area IDs. `task_split_5stations.csv` has 369/46/47 train/eval/test layouts. 
+`Chengdu_data/` ships the 11-region network used in the manuscript: area IDs
+`0..10` in `Selected_Areas.csv`, five complete directed travel matrices in
+long format (`TravelDistance` in hops, `TravelTime` in minutes,
+`TravelSocCost` in battery units, `TravelCost` and `TravelFare` in yuan),
+and `task_split_5stations.csv` (369/46/47 train/eval/test layouts).
+Travel time is hop count times 10 minutes; fare and travel cost use the
+published unit rates of 1 CNY/min and 0.05 CNY/min. H3 cell IDs, historical
+orders, the empirical OD-minute distribution, and the fleet CSV are not
+included. Training and evaluation still need local order and fleet files. 
 
 
 ## 4. Figures and tables
@@ -111,10 +111,10 @@ containing two tables.
 
 ## 5. Training and evaluation
 
-Run from this directory with the package dependencies and a private copy of
-`Chengdu_data/` in place. Use a fresh shell without
-training or data path overrides. A CUDA GPU is recommended;
-`CUDA_VISIBLE_DEVICES=0` selects a device.
+Run from this directory with the package dependencies, the bundled
+`Chengdu_data/` network tables, and local order and fleet files. Use a
+fresh shell without training or data path overrides. A CUDA GPU is
+recommended; `CUDA_VISIBLE_DEVICES=0` selects a device.
 
 `results/` contains the reference outputs. New training writes to **`reruns/`**,
 not `results/`. No checkpoints are distributed. Train the source model first.
