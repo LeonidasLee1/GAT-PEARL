@@ -5,9 +5,9 @@ repository. Use a clean Linux environment (Python 3.10).
 No historical passenger records, remote services or pretrained weights are
 needed to plot the bundled statistics and figures.
 
-`Chengdu_data/` includes the 11-area travel tables and the 462-layout split.
-Order files and the fleet CSV are not included. Plotting `results/` needs
-neither.
+`Chengdu_data/` includes the 11-area travel tables, the 462-layout split,
+and 10-row template fleet and order CSVs. Historical passenger records
+are not included. Plotting `results/` needs none of these files.
 
 This package covers the **principal 47-task comparison** in Section 5.2
 (Results and Analysis): the overall learning curves, the nine-task figure,
@@ -53,7 +53,7 @@ five-station layouts are partitioned into 369 training, 46 validation (`eval`)
 and 47 test tasks. A shift spans 14:00–22:00, in 32 periods of
 15 one-minute intervals. Reward parameters are in `Parameters.py`.
 `Simulator.py` implements the dispatch and cost accounting. Network tables
-are in `Chengdu_data/`; order and fleet files are not shipped. See
+and template fleet/order CSVs are in `Chengdu_data/`. See
 [Simulation inputs](#3-simulation-inputs).
 
 For the primary comparison, the script uses available evaluation entries in
@@ -72,9 +72,19 @@ long format (`TravelDistance` in hops, `TravelTime` in minutes,
 `TravelSocCost` in battery units, `TravelCost` and `TravelFare` in yuan),
 and `task_split_5stations.csv` (369/46/47 train/eval/test layouts).
 Travel time is hop count times 10 minutes; fare and travel cost use the
-published unit rates of 1 CNY/min and 0.05 CNY/min. H3 cell IDs, historical
-orders, the empirical OD-minute distribution, and the fleet CSV are not
-included. Training and evaluation still need local order and fleet files. 
+published unit rates of 1 CNY/min and 0.05 CNY/min. H3 cell IDs are not
+included.
+
+Default loaders read:
+
+- `Chengdu_data/Cars/New_Cars_Chengdu.csv` (`id,location,battery_SOC`)
+- `Chengdu_data/Orders_Medium/task_000_orders.csv`
+  (`id,pickup,deliver,pickup_time,abandon_time`)
+
+Each file has 10 template rows with area IDs in `0..10`. They follow the
+same headers as the trainers. They are not the manuscript demand or fleet
+instances. Historical orders, other `Orders_*` realizations, and the
+empirical OD-minute distribution are not included. 
 
 
 ## 4. Figures and tables
@@ -111,10 +121,11 @@ containing two tables.
 
 ## 5. Training and evaluation
 
-Run from this directory with the package dependencies, the bundled
-`Chengdu_data/` network tables, and local order and fleet files. Use a
-fresh shell without training or data path overrides. A CUDA GPU is
-recommended; `CUDA_VISIBLE_DEVICES=0` selects a device.
+Run from this directory with the package dependencies and the bundled
+`Chengdu_data/` tables. The template fleet and `task_000` order files are
+enough to start a trainer; they do not reproduce the paper's 47-task
+numbers. Use a fresh shell without training or data path overrides. A
+CUDA GPU is recommended; `CUDA_VISIBLE_DEVICES=0` selects a device.
 
 `results/` contains the reference outputs. New training writes to **`reruns/`**,
 not `results/`. No checkpoints are distributed. Train the source model first.
